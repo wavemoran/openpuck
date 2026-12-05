@@ -1,4 +1,4 @@
-// Page wiring for index.html (install). Checks browser support first, then loads the flow
+// Page wiring for install.html. Checks browser support first, then loads the flow
 // (and esptool-js with it) only for supported browsers. No protocol logic lives here.
 import { checkSupport } from "./support.js";
 import { USB_FILTERS } from "./constants.js";

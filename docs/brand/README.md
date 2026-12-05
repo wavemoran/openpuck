@@ -38,7 +38,8 @@ python tools/gen_logo.py docs/brand fonts/AtkinsonHyperlegibleNext-Bold.ttf
 ```
 
 The wordmark is converted to outlines, so no font is needed to display the
-files. `installer/img/` holds copies of the avatar, favicon and lockups.
+files. `installer/img/` holds copies of the avatar, favicon, lockups and social
+preview, and `installer/fonts/` a copy of the Atkinson font and its license.
 
 ## Colors
 
@@ -128,11 +129,38 @@ lv_obj_center(logo_create(lv_screen_active(), 192));   // full-screen splash
 The menu center uses 56. The returned object isn't clickable, so it never
 swallows taps meant for the counter.
 
+## On the web
+
+The site (`installer/`: home, install and restore pages) uses the same
+Holotable language. Every page loads `installer/css/tokens.css` first; page
+styles use only its variables, never raw hex values.
+
+| Token | Dark (default) | Light | Use |
+|---|---|---|---|
+| `--bg` | `#0F0F17` | `#F6F5FB` | Page field |
+| `--panel` | `#171724` | `#FFFFFF` | Cards |
+| `--sunk` | `#0B0B11` | `#ECEAF4` | Insets, progress track, quiet cards |
+| `--line` / `--line-strong` | `#262636` / `#3A3A52` | `#DCDAE8` / `#C4C1D6` | Hairline frames / secondary button borders |
+| `--fg` / `--muted` | `#ECEBF5` / `#9A98B3` | `#0F0F17` / `#4D4B66` | Text / secondary text |
+| `--violet` / `--violet-ink` | `#A08CFF` / `#0E0820` | `#6247E0` / `#FFFFFF` | Primary buttons, current step, progress, focus |
+| `--violet-line` | `#605499` | `#A99BEE` | Finished steps, hover borders |
+| `--link` | `#B5A6FF` | `#5137CF` | Links |
+| `--caution-bg` / `--caution-line` | `#26161A` / `#FF7A59` | `#FFF0EB` / `#C4472A` | Risk warnings (Overtime coral) |
+| `--bad` / `--ok` | `#FF7B72` / `#56D364` | `#B42318` / `#1A7F37` | Error and success text |
+| `--seam` | `#FFB547` | `#D98A00` | Logo seam only; no UI uses it |
+
+- Headings and buttons use Atkinson Hyperlegible Next Bold (`--font-display`);
+  body text uses the system font.
+- Violet goes only on things you can click or the current state. Decoration
+  (step numbers, hero ring, eyebrows) stays neutral: Bone, Muted or the lines.
+- Warnings are coral, never amber.
+- All text tokens meet WCAG AA (4.5:1) on `--bg`, `--panel` and the caution panel.
+
 ## Don'ts
 
 - Don't let the seam touch or cross the ring.
 - Don't use amber for anything but the seam (in the logo) and the seam and
-  running change (on the device).
+  running change (on the device). On the web it is never used outside the logo.
 - Don't round the chevrons' joints or caps, or add a second accent.
 - Don't put the mark on a busy background or a light gray where the ring
   loses contrast; use the light variants on white.

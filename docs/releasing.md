@@ -50,7 +50,7 @@ at that tag.
 
 ## Browser installer
 
-Each release redeploys https://wavemoran.github.io/openpuck/ with that
+Each release redeploys https://openpuck.win/ (home page and installer) with that
 release's firmware, after verifying its checksum and build provenance.
 
 To redeploy manually (for example to ship an installer fix between releases),

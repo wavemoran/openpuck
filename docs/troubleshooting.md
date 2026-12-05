@@ -65,7 +65,7 @@ you to.
 fails, use the [command-line steps](install.md#command-line-install).
 
 **An error appeared while writing.** Do not unplug the puck. Click **Try
-again**, or use the [restore page](https://wavemoran.github.io/openpuck/restore.html)
+again**, or use the [restore page](https://openpuck.win/restore.html)
 with your backup file.
 
 For how the page works, see [installer.md](installer.md).
