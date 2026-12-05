@@ -2,7 +2,7 @@
 
 This page shows how to put OpenPuck on your Life Puck, and how to go back to
 the original software. The easiest way is the
-[browser installer](https://wavemoran.github.io/openpuck/). There is also a
+[browser installer](https://openpuck.win/install.html). There is also a
 [command-line install](#command-line-install) for browsers that can't do it
 and for developers.
 
@@ -28,7 +28,7 @@ and for developers.
 
 ## Install with your browser
 
-Open the installer: **<https://wavemoran.github.io/openpuck/>**
+Open the installer: **<https://openpuck.win/install.html>**
 
 Everything happens on that page. There is nothing to download or set up first.
 
@@ -89,7 +89,7 @@ fresh.
 You need the backup file you made before installing.
 
 **In your browser:** open the
-[restore page](https://wavemoran.github.io/openpuck/restore.html), pick your
+[restore page](https://openpuck.win/restore.html), pick your
 backup file, and follow the steps. The page checks the file, writes it back and
 checks the result. It uses the same browsers and the same power button hold as
 the installer. Press the power button afterward if the puck stays off.

@@ -1,78 +1,160 @@
 <!doctype html>
-<!-- OpenPuck browser installer. Page wiring is in js/app.js, screens in js/ui.js. -->
+<!-- OpenPuck home page. Static: no scripts. The installer is install.html, restore is restore.html. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Install OpenPuck</title>
+<title>OpenPuck: free life counter software for the Life Puck</title>
+<meta name="description" content="OpenPuck is free, open-source software for the Life Puck: a fast life counter for one or two players, with a game timer, history and colors. Install it from your browser in a few minutes.">
+<meta property="og:title" content="OpenPuck">
+<meta property="og:description" content="Free, open-source life counter software for the Life Puck. Install it from your browser.">
+<meta property="og:image" content="https://openpuck.win/img/openpuck-social.png">
+<meta property="og:url" content="https://openpuck.win/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://openpuck.win/">
 <link rel="icon" href="img/openpuck-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/openpuck-avatar.png" type="image/png">
 <link rel="apple-touch-icon" href="img/openpuck-avatar.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<header class="top">
-  <picture class="logo">
-    <source media="(prefers-color-scheme: dark)" srcset="img/openpuck-lockup.svg">
-    <img src="img/openpuck-lockup-light.svg" alt="OpenPuck" height="34">
-  </picture>
-  <div class="tools">
-    <a class="quiet" href="https://github.com/wavemoran/openpuck" target="_blank" rel="noopener" aria-label="OpenPuck on GitHub"><svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="./" aria-label="OpenPuck home">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/openpuck-lockup.svg">
+      <img src="img/openpuck-lockup-light.svg" alt="OpenPuck" height="30">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/wavemoran/openpuck/blob/main/docs/user-guide.md">Guide</a>
+    <a href="https://github.com/wavemoran/openpuck" aria-label="OpenPuck on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="hide-sm">GitHub</span></a>
+  </nav>
 </header>
-<main id="main">
-  <h1>Install OpenPuck</h1>
-  <p id="status" class="sr-only" aria-live="polite"></p>
-  <noscript><p class="alert">This installer needs JavaScript. You can also use the <a href="https://github.com/wavemoran/openpuck/blob/main/docs/install.md">command-line instructions</a>.</p></noscript>
-  <ol id="steps" class="steps" aria-label="Progress" hidden><li aria-current="step">Connect</li><li>Back up</li><li>Install</li><li>Done</li></ol>
 
-  <section id="intro" class="card" hidden>
-    <h2 tabindex="-1">Before you start</h2>
-    <p class="what"><strong>What is OpenPuck?</strong> Free, open-source software for the Life Puck: life totals for one or two players, a game timer, history, colors and a battery indicator.</p>
-    <p class="linkrow">
-      <a class="btn secondary" href="https://github.com/wavemoran/openpuck/blob/main/docs/user-guide.md" target="_blank" rel="noopener">Read the user guide</a>
-      <a class="btn secondary" href="https://github.com/wavemoran/openpuck" target="_blank" rel="noopener">View on GitHub</a>
-    </p>
-    <section class="caution" aria-labelledby="caution-title">
-      <h3 id="caution-title">Unofficial software. Use at your own risk.</h3>
-      <ul>
-        <li>OpenPuck is an independent, unofficial project. It is not made, supported or endorsed by the maker of the Life Puck, and they can't help you with it.</li>
-        <li>Installing replaces the software on your puck. If something goes wrong, the puck can stop working (&ldquo;bricked&rdquo;). The backup and the <a href="restore.html">restore page</a> can usually bring it back, but there is no guarantee.</li>
-        <li>It may void your warranty.</li>
-        <li>OpenPuck is provided as is, without warranty of any kind (Apache License 2.0).</li>
-      </ul>
-    </section>
-    <p class="ack"><label class="check"><input type="checkbox" id="ack"> <span>I understand the risks and want to continue</span></label></p>
-    <h3>What you need</h3>
-    <ul class="plain">
-      <li>A charged puck</li>
-      <li>A USB-C cable that carries data (some cables only charge)</li>
-      <li>A computer. It takes about 2 minutes.</li>
-    </ul>
-    <p class="note">The installer first saves a backup of your puck and won't continue until you have saved it. Keep that file private: it contains the original software, so don't share it or post it online. Don't unplug the puck while it is being written.</p>
-    <div id="sound-note" class="sound-box"></div>
-    <div class="actions"><button type="button" id="start" class="btn primary big" disabled>Start</button></div>
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Free &amp; open-source life counter</p>
+      <h1>Your Life Puck, faster and clearer.</h1>
+      <p class="lede">OpenPuck is new software for the Life Puck. Big readable numbers for one or two players, a game timer, a full history and your own colors. Install it from your browser in about two minutes, with a backup made first.</p>
+      <div class="cta">
+        <a class="btn primary" href="install.html">Install OpenPuck</a>
+        <a class="btn ghost" href="https://github.com/wavemoran/openpuck/blob/main/docs/user-guide.md">Read the guide</a>
+      </div>
+      <p class="fine">Works in Firefox (Windows, macOS, Linux) and Chrome or Edge (Windows, Linux, ChromeOS). Not on phones.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="puck back" src="img/screens/counter-1p.png" alt="" width="246" height="246">
+      <img class="puck front" src="img/screens/counter-2p.png" alt="" width="246" height="246">
+    </div>
   </section>
 
-  <div id="screen" class="card" aria-live="off" hidden></div>
+  <section id="features" class="band" aria-labelledby="features-title">
+    <h2 id="features-title">Everything a game night needs</h2>
+    <ul class="features">
+      <li>
+        <img src="img/screens/counter-2p.png" alt="Two-player counter: red and blue halves, player 2's number upside down" width="246" height="246" loading="lazy">
+        <h3>One or two players</h3>
+        <p>Share one puck across the table. Each half of the screen faces its player.</p>
+      </li>
+      <li>
+        <img src="img/screens/counter-1p-change.png" alt="Counter showing a running change of minus 3 above the life total" width="246" height="246" loading="lazy">
+        <h3>Tap, hold, done</h3>
+        <p>Tap for 1, hold for 5. A running change shows what a burst of taps added up to.</p>
+      </li>
+      <li>
+        <img src="img/screens/counter-1p-overtime.png" alt="Counter with the timer in red overtime" width="246" height="246" loading="lazy">
+        <h3>Game timer</h3>
+        <p>Counts down, then into red overtime. Start and pause it with the power button.</p>
+      </li>
+      <li>
+        <img src="img/screens/history.png" alt="History list of life changes since the game began" width="246" height="246" loading="lazy">
+        <h3>Full history</h3>
+        <p>Every change since the game began, so nobody has to argue about the math.</p>
+      </li>
+      <li>
+        <img src="img/screens/colors.png" alt="Color ring with ten swatches around a preview" width="246" height="246" loading="lazy">
+        <h3>Your colors</h3>
+        <p>Pick a preset or mix your own, separately for each player.</p>
+      </li>
+      <li class="text-only">
+        <h3>Built to be reliable</h3>
+        <p>The screen answers your touch right away. Your game and settings are saved in the background and survive turning it off. Battery indicator, brightness and auto-off included.</p>
+      </li>
+    </ul>
+  </section>
 
-  <details class="log">
-    <summary>Details</summary>
-    <p class="note">Technical log, for bug reports.</p>
-    <pre id="log" tabindex="0"></pre>
-    <button type="button" id="copy" class="quiet">Copy</button>
-  </details>
+  <section id="install" class="band" aria-labelledby="install-title">
+    <h2 id="install-title">Install in three steps</h2>
+    <p class="section-lede">No apps or tools to set up. You need the puck, a USB-C cable that carries data, and a computer.</p>
+    <ol class="steps">
+      <li><h3>Connect</h3><p>Plug in the puck and turn it on. The page finds it for you.</p></li>
+      <li><h3>Back up</h3><p>The page saves a copy of your puck's original software to your computer. It won't continue until you have it.</p></li>
+      <li><h3>Install</h3><p>OpenPuck is written to the puck. Unplug it and start playing.</p></li>
+    </ol>
+    <div class="cta center">
+      <a class="btn primary" href="install.html">Start the installer</a>
+      <a class="btn ghost" href="https://github.com/wavemoran/openpuck/blob/main/docs/install.md">Full install guide</a>
+    </div>
+    <p class="fine center">Already installed? Open the installer again to update; your settings are kept.</p>
+  </section>
+
+  <section class="band split" aria-labelledby="safe-title">
+    <div>
+      <h2 id="safe-title">You can always go back</h2>
+      <p>Your backup is the way back to the software your puck came with. Keep it somewhere safe and private. The <a href="restore.html">restore page</a> writes it back to the puck in a couple of minutes.</p>
+      <p><a class="arrow" href="restore.html">Restore the original software</a></p>
+    </div>
+    <aside class="caution" aria-labelledby="caution-title">
+      <h3 id="caution-title">Unofficial software</h3>
+      <p>OpenPuck is an independent project, not made, supported or endorsed by the maker of the Life Puck. Installing replaces your puck's software and may void the warranty. It is provided as is, at your own risk.</p>
+    </aside>
+  </section>
+
+  <section class="band" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Which devices does it work with?</summary>
+        <p>The MetalFab Tokens Life Puck. It's built for that puck's parts (ESP32-C3, a round 240×240 GC9A01 screen and a CST816S touch controller). Other boards with the same parts may be supported later.</p>
+      </details>
+      <details>
+        <summary>Why doesn't Chrome work on my Mac?</summary>
+        <p>Chrome, Edge and other Chromium browsers on macOS lose data while reading the puck, so they can't make a complete backup. Use Firefox on a Mac. The installer tells you if your browser won't work.</p>
+      </details>
+      <details>
+        <summary>Does it cost anything?</summary>
+        <p>No. OpenPuck is free and open source under the Apache License 2.0.</p>
+      </details>
+      <details>
+        <summary>Something went wrong. Where do I get help?</summary>
+        <p>See <a href="https://github.com/wavemoran/openpuck/blob/main/docs/troubleshooting.md">troubleshooting</a>, or <a href="https://github.com/wavemoran/openpuck/issues">open an issue on GitHub</a>. Copy the installer's Details log into the issue if you can.</p>
+      </details>
+      <details>
+        <summary>Can I install it without a browser?</summary>
+        <p>Yes. The <a href="https://github.com/wavemoran/openpuck/blob/main/docs/install.md#command-line-install">command-line install</a> uses Python and esptool.</p>
+      </details>
+    </div>
+  </section>
 </main>
-<footer>
-  <p class="disclaimer">OpenPuck is an unofficial project, not affiliated with or supported by the maker of the Life Puck. Use at your own risk.</p>
-  <p class="links"><a href="https://github.com/wavemoran/openpuck/blob/main/docs/user-guide.md">User guide</a> ·
-     <a href="https://github.com/wavemoran/openpuck/blob/main/docs/install.md">Install guide</a> ·
-     <a href="https://github.com/wavemoran/openpuck/blob/main/docs/troubleshooting.md">Troubleshooting</a> ·
-     <a href="https://github.com/wavemoran/openpuck">GitHub</a></p>
-  <p class="links"><a href="restore.html">Go back to the original software</a></p>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="links">
+      <a href="install.html">Install</a>
+      <a href="restore.html">Restore</a>
+      <a href="https://github.com/wavemoran/openpuck/blob/main/docs/user-guide.md">User guide</a>
+      <a href="https://github.com/wavemoran/openpuck/blob/main/docs/troubleshooting.md">Troubleshooting</a>
+      <a href="https://github.com/wavemoran/openpuck">Source code</a>
+    </p>
+    <p>OpenPuck is an unofficial project, not affiliated with or endorsed by MetalFab Tokens. &ldquo;Life Puck&rdquo; is used only to describe compatible hardware. Apache License 2.0.</p>
+  </div>
 </footer>
-<script type="module" src="js/app.js"></script>
 </body>
 </html>
