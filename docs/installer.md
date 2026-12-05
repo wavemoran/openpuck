@@ -6,8 +6,11 @@ to back up, install and restore a puck from the browser. There is no build step,
 no npm package and no external request at runtime. For owners, see
 [install.md](install.md).
 
-URLs: `https://wavemoran.github.io/openpuck/` (install) and
-`https://wavemoran.github.io/openpuck/restore.html` (restore).
+URLs: `https://openpuck.win/` (home page, `index.html`, static with no
+scripts), `https://openpuck.win/install.html` (install) and
+`https://openpuck.win/restore.html` (restore). The site is served by GitHub
+Pages; the domain's DNS is on Cloudflare and the custom domain is set in
+Settings > Pages.
 
 ## Supported browsers
 
@@ -27,8 +30,12 @@ See [roadmap.md](roadmap.md).
 
 ```
 installer/
-  index.html, restore.html   one step per screen
-  css/style.css
+  index.html            home page (static, no scripts; css/home.css)
+  install.html, restore.html   one step per screen
+  css/tokens.css        shared colors and fonts (see docs/brand/README.md, On the web)
+  css/style.css         install and restore pages
+  fonts/                Atkinson Hyperlegible Next Bold + OFL (copy of fonts/)
+  img/screens/          screenshots for the home page (copies of docs/images)
   js/constants.js       USB ids, registers and fixed image sizes
   js/md5.js, hash.js    MD5 (for the stub's digests) and SHA-256 (crypto.subtle)
   js/transport.js       RobustTransport (extends esptool-js Transport)
