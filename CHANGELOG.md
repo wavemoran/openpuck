@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.0](https://github.com/wavemoran/openpuck/compare/v0.5.0...v0.6.0) (2026-12-09)
+
+
+### Features
+
+* landing page at openpuck.win and Holotable colors on every page ([#23](https://github.com/wavemoran/openpuck/issues/23)) ([a5206b3](https://github.com/wavemoran/openpuck/commit/a5206b3d6f1ec431267dfdc9197668f9350bf9d3))
+
+
+### Documentation
+
+* **brand:** add bottom sticker print files ([#22](https://github.com/wavemoran/openpuck/issues/22)) ([a492890](https://github.com/wavemoran/openpuck/commit/a49289012422b8068e75371b63bde5a2634f4b02))
+* **brand:** lighten sticker grey ring for print ([#28](https://github.com/wavemoran/openpuck/issues/28)) ([985c29d](https://github.com/wavemoran/openpuck/commit/985c29dee589bd1c66dd8a6829a4924e182f98c8))
+
 ## [0.5.0](https://github.com/wavemoran/openpuck/compare/v0.4.0...v0.5.0) (2026-11-23)
 
 
