@@ -4,8 +4,10 @@
 
 A 42 mm die-cut sticker for the bottom of the Life Puck. It covers the
 factory-etched legend, with a U-shaped notch that wraps around the power
-button. The artwork is the Split Duel mark with the seam inside the ring,
-OPENPUCK under it, and openpuck.win along the bottom edge.
+button. A violet line follows the notch inside the cut and breaks around a
+power icon under the button; a grey ring sits inside it. The Split Duel mark
+(seam inside the ring) is centred on the puck, with OPENPUCK under it and
+openpuck.win along the bottom edge.
 
 ## Files
 
@@ -17,8 +19,9 @@ OPENPUCK under it, and openpuck.win along the bottom edge.
 | `openpuck-sticker-cutline.svg` | Cut line alone |
 | `openpuck-sticker-preview.png` | How it looks on the puck |
 
-All text is converted to outlines, so no fonts are needed. Regenerate
-everything with:
+All text is converted to outlines, so no fonts are needed to print. The
+generator uses Atkinson Hyperlegible Next Bold (OPENPUCK) and Regular
+(openpuck.win) from `fonts/`. Regenerate everything with:
 
 ```sh
 python tools/gen_sticker.py docs/brand/sticker fonts/AtkinsonHyperlegibleNext-Bold.ttf
@@ -32,8 +35,10 @@ python tools/gen_sticker.py docs/brand/sticker fonts/AtkinsonHyperlegibleNext-Bo
 | Notch | 6.87 mm wide U, from the rim to 0.75 mm around the 5.37 mm button cutout; 0.8 mm rounded corners at the rim |
 | Bleed | 2.5 mm (0.1 in) past the cut line, so the artboard is 47 mm |
 | Cut line | 100% magenta (`#FF00FF`) hairline on its own layer |
-| Safe area | All artwork at least 2 mm inside the cut line |
-| Colours | Field `#0F0F17`, Bone `#ECEBF5`, Violet `#A08CFF`, Amber `#FFB547` (RGB; the printer converts) |
+| Violet line | 2.2 mm inside the cut, 0.32 mm wide, following the notch |
+| Grey ring | 4 mm inside the cut (17 mm radius), 0.3 mm wide |
+| Safe area | Lines and text at least 2 mm inside the cut line |
+| Colours | Field `#0F0F17`, Bone `#ECEBF5`, Violet `#A08CFF`, Amber `#FFB547`, grey ring `#3A3A52`, URL `#C9C8DA` (RGB; the printer converts) |
 
 ## Ordering
 
