@@ -38,7 +38,7 @@ python tools/gen_sticker.py docs/brand/sticker fonts/AtkinsonHyperlegibleNext-Bo
 | Violet line | 2.2 mm inside the cut, 0.32 mm wide, following the notch |
 | Grey ring | 4 mm inside the cut (17 mm radius), 0.3 mm wide |
 | Safe area | Lines and text at least 2 mm inside the cut line |
-| Colours | Field `#0F0F17`, Bone `#ECEBF5`, Violet `#A08CFF`, Amber `#FFB547`, grey ring `#3A3A52`, URL `#C9C8DA` (RGB; the printer converts) |
+| Colours | Field `#0F0F17`, Bone `#ECEBF5`, Violet `#A08CFF`, Amber `#FFB547`, grey ring `#52526E`, URL `#C9C8DA` (RGB; the printer converts) |
 
 ## Ordering
 

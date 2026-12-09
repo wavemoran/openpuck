@@ -30,7 +30,7 @@ FIELD = "#0F0F17"
 BONE = "#ECEBF5"
 VIOLET = "#A08CFF"
 AMBER = "#FFB547"
-GREY_LINE = "#3A3A52"     # grey ring
+GREY_LINE = "#52526E"     # grey ring (LINE_STRONG #3A3A52 lightened for print)
 URL_GREY = "#C9C8DA"      # openpuck.win
 CUT = "#FF00FF"           # cut line: 100% magenta, its own layer
 
